@@ -76,6 +76,7 @@ body {
     font-weight: bold;
     width: 10vw;
     text-align: center;
+    cursor: pointer;
 }
 
 .tiempos-container {
@@ -192,7 +193,7 @@ body {
     background: rgba(0, 0, 0, 0.9);
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: 2000;
 }
 
 .settings-content {
@@ -200,10 +201,11 @@ body {
     padding: 2.5vh 4vw;
     border-radius: 2vw;
     text-align: center;
-    width: 38vw;
+    width: 42vw;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
     max-height: 85vh;
     overflow-y: auto;
+    position: relative;
 }
 
 .close-btn {
@@ -213,6 +215,13 @@ body {
     top: 1vh;
     right: 1vw;
     cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 2001;
+}
+
+.close-btn:hover {
+    color: #ffcc00;
 }
 
 h3 { font-size: 2.5vw; margin-bottom: 2vh; color: #ffcc00; }
@@ -222,6 +231,18 @@ label { font-size: 1.8vw; margin: 1.2vh 0; display: block; text-align: left; }
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1vh 0;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 0.4vw;
 }
 
 input[type="text"], input[type="number"] {
@@ -242,20 +263,17 @@ input[type="checkbox"] {
     accent-color: #ffcc00;
 }
 
-button#save-settings, button#set-1-minute, button#set-5-minutes, button#set-10-minutes, button#set-20-minutes {
-    font-size: 1.8vw;
-    padding: 0.8vh 1.5vw;
+.settings-content button {
+    font-size: 1.5vw;
+    padding: 0.6vh 1vw;
     background: #ffcc00;
     color: black;
     border: none;
-    border-radius: 1vw;
+    border-radius: 0.8vw;
     cursor: pointer;
-    margin-top: 1.5vh;
-    margin-right: 0.5vw;
 }
 
-button#save-settings:hover, button#set-1-minute:hover, button#set-5-minutes:hover,
-button#set-10-minutes:hover, button#set-20-minutes:hover { background: #ff9900; }
+.settings-content button:hover { background: #ff9900; }
 
 .fullscreen-button {
     position: fixed;
@@ -312,12 +330,13 @@ button, input, textarea, div, img {
     .score-button { font-size: 10vw; }
     .center-image { width: 40vw; }
     .settings-button { font-size: 9vw; }
-    .settings-content { width: 75vw; }
+    .settings-content { width: 80vw; }
+    .close-btn { font-size: 6vw; }
     label { font-size: 4vw; }
     input[type="text"] { width: 30vw; font-size: 4vw; }
     input[type="number"] { width: 10vw; font-size: 4vw; }
     input[type="checkbox"] { width: 5vw; height: 5vw; }
-    button#save-settings, button#set-1-minute, button#set-5-minutes, button#set-10-minutes, button#set-20-minutes { font-size: 3.5vw; }
+    .settings-content button { font-size: 3vw; padding: 0.8vh 1.5vw; }
     .buzzer-button { width: 14vw; height: 14vw; }
     .foul { font-size: 15vw; }
     .tiempos { font-size: 7vw; }
@@ -376,18 +395,47 @@ button, input, textarea, div, img {
         <h3>Configuración</h3>
         <label class="label-inline"> Mostrar hora real: <input type="checkbox" id="show-real-time"></label>
         <hr style="border-color: #444; margin: 1.5vh 0;">
-        <label class="label-inline"> Minutos: <input type="number" id="minutes" min="0" max="99" value="10"></label>
-        <label class="label-inline">Segundos: <input type="number" id="seconds" min="0" max="59" value="0"></label>
-        <label class="label-inline">Décimas: <input type="number" id="decimals" min="0" max="9" value="0"></label>
-        <label class="label-inline">Equipo local: <input type="text" id="local-team-name" value="Yuncos"></label>
+        
+        <!-- Minutos -->
+        <div class="control-row">
+            <label style="margin: 0;">Minutos:</label>
+            <div class="control-buttons">
+                <button type="button" id="min-minus">-1</button>
+                <input type="number" id="minutes" min="0" max="99" value="10">
+                <button type="button" id="min-plus">+1</button>
+            </div>
+        </div>
+
+        <!-- Segundos -->
+        <div class="control-row">
+            <label style="margin: 0;">Segundos:</label>
+            <div class="control-buttons">
+                <button type="button" id="sec-minus">-1</button>
+                <input type="number" id="seconds" min="0" max="59" value="0">
+                <button type="button" id="sec-plus">+1</button>
+            </div>
+        </div>
+
+        <!-- Décimas -->
+        <div class="control-row">
+            <label style="margin: 0;">Décimas:</label>
+            <div class="control-buttons">
+                <button type="button" id="dec-minus">-1</button>
+                <input type="number" id="decimals" min="0" max="9" value="0">
+                <button type="button" id="dec-plus">+1</button>
+            </div>
+        </div>
+
+        <label class="label-inline" style="margin-top: 1.5vh;">Equipo local: <input type="text" id="local-team-name" value="Yuncos"></label>
         <label class="label-inline">Equipo visitante: <input type="text" id="visitor-team-name" value="Visitante"></label>
+        
         <div style="margin-top: 2vh;">
             <button id="set-1-minute">1 M</button>
             <button id="set-5-minutes">5 M</button>
             <button id="set-10-minutes">10 M</button>
             <button id="set-20-minutes">20 M</button>
         </div>
-        <button id="save-settings" style="width: 100%; margin-top: 2.5vh; background: #ffcc00; font-weight: bold;">Guardar</button>
+        <button id="save-settings" style="width: 100%; margin-top: 2.5vh; background: #ffcc00; font-weight: bold; font-size: 1.8vw; padding: 1vh; color: black;">Guardar</button>
     </div>
 </div>
 
@@ -403,8 +451,6 @@ let localScore = 0, visitorScore = 0;
 let localFouls = 0, visitorFouls = 0;
 let tiemposLocal = 0, tiemposVisitante = 0;
 let quarter = 1;
-
-// Variable para controlar que la bocina suene solo una vez cuando se agote el tiempo
 let buzzerTriggered = false;
 
 const localFoulsElemento = document.getElementById('local-fouls');
@@ -460,8 +506,7 @@ function updateTimerDisplay(){
     
     document.getElementById('timer').textContent = displayTime;
     
-    // RETARDO COMPENSADO: Se dispara 500 ms antes para compensar el HDMI inalámbrico
-    let compensationMs = 500; 
+    let compensationMs = 200; 
     if (currentMs <= compensationMs && timerRunning && !buzzerTriggered) {
         buzzerTriggered = true;
         playBuzzer();
@@ -533,27 +578,23 @@ function updateQuarter(){
     let text = "";
     if(quarter === 1) text = "1º Cuarto";
     else if(quarter === 2) text = "2º Cuarto";
-    else if(quarter === 3) text = "Descanso";
-    else if(quarter === 4) text = "3º Cuarto";
-    else if(quarter === 5) text = "4º Cuarto";
+    else if(quarter === 3) text = "3º Cuarto";
+    else if(quarter === 4) text = "4º Cuarto";
     else text = "Prórroga";
     document.getElementById('quarter').textContent = text;
 }
 
 const timerControlImg = document.getElementById('timer-control');
+timerControlImg.addEventListener('contextmenu', (e) => e.preventDefault());
 
-timerControlImg.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-});
-
-timerControlImg.addEventListener('click', ()=>{
+function toggleTimer() {
     if (showRealTimeMode) return; 
     if (timeRemainingAtPause <= 0) return;
     
     timerRunning = !timerRunning;
     if(timerRunning) {
         startTime = performance.now();
-        buzzerTriggered = false; // Reiniciamos el aviso al poner en marcha el reloj
+        buzzerTriggered = false;
         runTimerLoop();
     } else {
         cancelAnimationFrame(animationFrameId);
@@ -561,7 +602,10 @@ timerControlImg.addEventListener('click', ()=>{
         if (timeRemainingAtPause < 0) timeRemainingAtPause = 0;
         updateTimerDisplay();
     }
-});
+}
+
+timerControlImg.addEventListener('click', toggleTimer);
+timerControlImg.addEventListener('touchend', (e) => { e.preventDefault(); toggleTimer(); });
 
 document.getElementById('fullscreen-btn').addEventListener('click', ()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen());
 document.getElementById('play-buzzer-btn').addEventListener('click', playBuzzer);
@@ -571,13 +615,47 @@ document.getElementById('visitor-plus').addEventListener('click', ()=>{visitorSc
 document.getElementById('local-minus').addEventListener('click', ()=>{localScore=localScore>0? localScore-1:199; updateScores();});
 document.getElementById('visitor-minus').addEventListener('click', ()=>{visitorScore=visitorScore>0? visitorScore-1:199; updateScores();});
 
-document.getElementById('local-fouls').addEventListener('click', ()=>{localFouls=localFouls<5? localFouls+1:0; updateFouls();});
-document.getElementById('visitor-fouls').addEventListener('click', ()=>{visitorFouls=visitorFouls<5? visitorFouls+1:0; updateFouls();});
+function bindTouchAndClick(element, action) {
+    element.addEventListener('click', action);
+    element.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        action();
+    });
+}
 
-document.getElementById('tiempos-local').addEventListener('click', ()=> manejarTiempos('local'));
-document.getElementById('tiempos-visitante').addEventListener('click', ()=> manejarTiempos('visitante'));
+bindTouchAndClick(localFoulsElemento, () => { localFouls = localFouls < 5 ? localFouls + 1 : 0; updateFouls(); });
+bindTouchAndClick(visitorFoulsElemento, () => { visitorFouls = visitorFouls < 5 ? visitorFouls + 1 : 0; updateFouls(); });
 
-document.getElementById('quarter').addEventListener('click', ()=>{quarter++; if(quarter>6) quarter=1; updateQuarter();});
+bindTouchAndClick(tiemposLocalElemento, () => manejarTiempos('local'));
+bindTouchAndClick(tiemposVisitanteElemento, () => manejarTiempos('visitante'));
+
+bindTouchAndClick(document.getElementById('quarter'), () => { quarter++; if(quarter > 5) quarter = 1; updateQuarter(); });
+
+const modal = document.querySelector('.settings-modal');
+function closeSettingsModal(){ modal.style.display = 'none'; }
+function openSettingsModal(){ syncInputsFromMilliSeconds(); modal.style.display = 'flex'; }
+
+bindTouchAndClick(document.querySelector('.settings-button'), openSettingsModal);
+bindTouchAndClick(document.querySelector('.close-btn'), closeSettingsModal);
+
+// Lógica de incremento y bucle cíclico para minutos, segundos y décimas
+function cambiarInput(idInput, delta, minVal, maxVal) {
+    let input = document.getElementById(idInput);
+    let val = parseInt(input.value) || 0;
+    val += delta;
+    if (val > maxVal) val = minVal; // Si pasa del máximo, vuelve al mínimo
+    if (val < minVal) val = maxVal; // Si baja del mínimo, salta al máximo (ej: de 0 a 59 o de 0 a 9)
+    input.value = val;
+}
+
+document.getElementById('min-plus').addEventListener('click', () => cambiarInput('minutes', 1, 0, 99));
+document.getElementById('min-minus').addEventListener('click', () => cambiarInput('minutes', -1, 0, 99));
+
+document.getElementById('sec-plus').addEventListener('click', () => cambiarInput('seconds', 1, 0, 59));
+document.getElementById('sec-minus').addEventListener('click', () => cambiarInput('seconds', -1, 0, 59));
+
+document.getElementById('dec-plus').addEventListener('click', () => cambiarInput('decimals', 1, 0, 9));
+document.getElementById('dec-minus').addEventListener('click', () => cambiarInput('decimals', -1, 0, 9));
 
 document.getElementById('save-settings').addEventListener('click', ()=>{
     showRealTimeMode = document.getElementById('show-real-time').checked;
@@ -610,10 +688,6 @@ document.getElementById('set-1-minute').addEventListener('click', ()=>{ document
 document.getElementById('set-5-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=5; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
 document.getElementById('set-10-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=10; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
 document.getElementById('set-20-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=20; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
-
-document.querySelector('.settings-button').addEventListener('click', ()=>{ syncInputsFromMilliSeconds(); document.querySelector('.settings-modal').style.display='flex'; });
-document.querySelector('.close-btn').addEventListener('click', closeSettingsModal);
-function closeSettingsModal(){document.querySelector('.settings-modal').style.display='none';}
 
 updateScores(); updateFouls(); actualizarTiempos(); updateTimerDisplay(); updateQuarter();
 </script>
