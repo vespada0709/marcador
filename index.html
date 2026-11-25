@@ -169,7 +169,7 @@ body {
     -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
-    pointer-events: auto;        
+    pointer-events: auto;
 }
 
 .settings-button {
@@ -275,6 +275,19 @@ input[type="checkbox"] {
 
 .settings-content button:hover { background: #ff9900; }
 
+.reset-btn {
+    width: 100%;
+    margin-top: 1.2vh;
+    background: #444 !important;
+    color: #fff !important;
+    font-size: 1.5vw !important;
+    padding: 0.8vh !important;
+}
+
+.reset-btn:hover {
+    background: #666 !important;
+}
+
 .fullscreen-button {
     position: fixed;
     bottom: 2vh;
@@ -302,14 +315,14 @@ input[type="checkbox"] {
     padding: 0;
 }
 
-.buzzer-icon { 
-    width: 100%; 
-    height: 100%; 
-    fill: none; 
-    stroke: white; 
-    stroke-width: 2.5; 
-    stroke-linecap: round; 
-    stroke-linejoin: round; 
+.buzzer-icon {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: white;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 *:focus {
@@ -337,6 +350,7 @@ button, input, textarea, div, img {
     input[type="number"] { width: 10vw; font-size: 4vw; }
     input[type="checkbox"] { width: 5vw; height: 5vw; }
     .settings-content button { font-size: 3vw; padding: 0.8vh 1.5vw; }
+    .reset-btn { font-size: 3.5vw !important; }
     .buzzer-button { width: 14vw; height: 14vw; }
     .foul { font-size: 15vw; }
     .tiempos { font-size: 7vw; }
@@ -362,8 +376,8 @@ button, input, textarea, div, img {
             <div class="score-container">
                 <span class="score" id="local-score">0</span>
                 <div class="score-buttons">
-                    <button class="score-button" id="local-plus"><i class="fas fa-plus"></i></button>
-                    <button class="score-button" id="local-minus"><i class="fas fa-minus"></i></button>
+                    <button class="score-button" id="local-plus" type="button"><i class="fas fa-plus"></i></button>
+                    <button class="score-button" id="local-minus" type="button"><i class="fas fa-minus"></i></button>
                 </div>
             </div>
         </div>
@@ -373,14 +387,14 @@ button, input, textarea, div, img {
             <div class="score-container">
                 <span class="score" id="visitor-score">0</span>
                 <div class="score-buttons">
-                    <button class="score-button" id="visitor-plus"><i class="fas fa-plus"></i></button>
-                    <button class="score-button" id="visitor-minus"><i class="fas fa-minus"></i></button>
+                    <button class="score-button" id="visitor-plus" type="button"><i class="fas fa-plus"></i></button>
+                    <button class="score-button" id="visitor-minus" type="button"><i class="fas fa-minus"></i></button>
                 </div>
             </div>
         </div>
     </div>
-    <button class="fullscreen-button" id="fullscreen-btn">&#x26F6;</button>
-    <button class="buzzer-button" id="play-buzzer-btn">
+    <button class="fullscreen-button" id="fullscreen-btn" type="button">&#x26F6;</button>
+    <button class="buzzer-button" id="play-buzzer-btn" type="button">
         <svg class="buzzer-icon" viewBox="0 0 24 24">
             <path d="M18 5h-4V3h-4v2H6l-2 4h16l-2-4z"/>
             <path d="M8 9h8v6H8z"/>
@@ -391,11 +405,11 @@ button, input, textarea, div, img {
 
 <div class="settings-modal">
     <div class="settings-content">
-        <span class="close-btn">&times;</span>
+        <button class="close-btn" type="button">&times;</button>
         <h3>Configuración</h3>
         <label class="label-inline"> Mostrar hora real: <input type="checkbox" id="show-real-time"></label>
         <hr style="border-color: #444; margin: 1.5vh 0;">
-        
+
         <!-- Minutos -->
         <div class="control-row">
             <label style="margin: 0;">Minutos:</label>
@@ -428,23 +442,28 @@ button, input, textarea, div, img {
 
         <label class="label-inline" style="margin-top: 1.5vh;">Equipo local: <input type="text" id="local-team-name" value="Yuncos"></label>
         <label class="label-inline">Equipo visitante: <input type="text" id="visitor-team-name" value="Visitante"></label>
-        
+
         <div style="margin-top: 2vh;">
-            <button id="set-1-minute">1 M</button>
-            <button id="set-5-minutes">5 M</button>
-            <button id="set-10-minutes">10 M</button>
-            <button id="set-20-minutes">20 M</button>
+            <button type="button" id="set-1-minute">1 M</button>
+            <button type="button" id="set-5-minutes">5 M</button>
+            <button type="button" id="set-10-minutes">10 M</button>
+            <button type="button" id="set-20-minutes">20 M</button>
         </div>
-        <button id="save-settings" style="width: 100%; margin-top: 2.5vh; background: #ffcc00; font-weight: bold; font-size: 1.8vw; padding: 1vh; color: black;">Guardar</button>
+
+        <button type="button" id="reset-match" class="reset-btn">Reiniciar puntos, faltas y tiempos</button>
+        <button type="button" id="save-settings" style="width: 100%; margin-top: 1.5vh; background: #ffcc00; font-weight: bold; font-size: 1.8vw; padding: 1vh; color: black;">Guardar</button>
     </div>
 </div>
 
 <audio id="buzzer" src="buzzer.mp3" preload="auto"></audio>
 
 <script>
-let totalMilliSeconds = 10 * 60 * 1000; 
-let timerRunning = false, animationFrameId, realTimeInterval = null;
-let startTime = 0, timeRemainingAtPause = totalMilliSeconds;
+let totalMilliSeconds = 10 * 60 * 1000;
+let timerRunning = false;
+let animationFrameId = null;
+let realTimeInterval = null;
+let startTime = 0;
+let timeRemainingAtPause = totalMilliSeconds;
 let showRealTimeMode = false;
 
 let localScore = 0, visitorScore = 0;
@@ -452,6 +471,9 @@ let localFouls = 0, visitorFouls = 0;
 let tiemposLocal = 0, tiemposVisitante = 0;
 let quarter = 1;
 let buzzerTriggered = false;
+
+let keepAliveInterval = null;
+const BUZZER_LEAD_MS = 350; // Ajusta en ms si ves más o menos retraso en el HDMI inalámbrico
 
 const localFoulsElemento = document.getElementById('local-fouls');
 const visitorFoulsElemento = document.getElementById('visitor-fouls');
@@ -462,52 +484,51 @@ const fallbackBuzzer = document.getElementById('buzzer');
 let audioCtx = null;
 let audioBuffer = null;
 
-function updateScores(){
+function updateScores() {
     document.getElementById('local-score').textContent = localScore;
     document.getElementById('visitor-score').textContent = visitorScore;
 }
 
-function updateFouls(){
+function updateFouls() {
     localFoulsElemento.textContent = localFouls;
     visitorFoulsElemento.textContent = visitorFouls;
-    localFoulsElemento.style.color = localFouls===4 ? 'yellow' : localFouls===5 ? 'red' : 'white';
-    visitorFoulsElemento.style.color = visitorFouls===4 ? 'yellow' : visitorFouls===5 ? 'red' : 'white';
+    localFoulsElemento.style.color = localFouls === 4 ? 'yellow' : localFouls === 5 ? 'red' : 'white';
+    visitorFoulsElemento.style.color = visitorFouls === 4 ? 'yellow' : visitorFouls === 5 ? 'red' : 'white';
 }
 
-function actualizarTiempos(){
-    tiemposLocalElemento.textContent='●'.repeat(tiemposLocal)+'○'.repeat(3-tiemposLocal);
-    tiemposVisitanteElemento.textContent='●'.repeat(tiemposVisitante)+'○'.repeat(3-tiemposVisitante);
+function actualizarTiempos() {
+    tiemposLocalElemento.textContent = '●'.repeat(tiemposLocal) + '○'.repeat(3 - tiemposLocal);
+    tiemposVisitanteElemento.textContent = '●'.repeat(tiemposVisitante) + '○'.repeat(3 - tiemposVisitante);
 }
 
-function manejarTiempos(equipo){
-    if(equipo==='local') tiemposLocal=tiemposLocal<3? tiemposLocal+1 :0;
-    else tiemposVisitante=tiemposVisitante<3? tiemposVisitante+1:0;
+function manejarTiempos(equipo) {
+    if (equipo === 'local') tiemposLocal = tiemposLocal < 3 ? tiemposLocal + 1 : 0;
+    else tiemposVisitante = tiemposVisitante < 3 ? tiemposVisitante + 1 : 0;
     actualizarTiempos();
 }
 
-function updateTimerDisplay(){
+function updateTimerDisplay() {
     if (showRealTimeMode) {
-        let now = new Date();
-        let hrs = now.getHours().toString().padStart(2, '0');
-        let mins = now.getMinutes().toString().padStart(2, '0');
+        const now = new Date();
+        const hrs = now.getHours().toString().padStart(2, '0');
+        const mins = now.getMinutes().toString().padStart(2, '0');
         document.getElementById('timer').textContent = `${hrs}:${mins}`;
         return;
     }
 
-    let currentMs = Math.max(0, timerRunning ? timeRemainingAtPause - (performance.now() - startTime) : timeRemainingAtPause);
-    
-    let totalSeconds = Math.ceil(currentMs / 100);
-    let min = Math.floor(totalSeconds / 600);
-    let sec = Math.floor((totalSeconds % 600) / 10);
-    let dec = Math.floor(totalSeconds % 10);
+    const currentMs = Math.max(0, timerRunning ? timeRemainingAtPause - (performance.now() - startTime) : timeRemainingAtPause);
 
-    let displaySeconds = sec < 10 && min === 0 ? `${sec}` : sec < 10 ? `0${sec}` : sec;
-    let displayTime = min > 0 ? `${min}:${displaySeconds}` : `${displaySeconds}.${dec}`;
-    
+    const totalTenths = Math.ceil(currentMs / 100);
+    const min = Math.floor(totalTenths / 600);
+    const sec = Math.floor((totalTenths % 600) / 10);
+    const dec = Math.floor(totalTenths % 10);
+
+    const displaySeconds = sec < 10 && min === 0 ? `${sec}` : sec < 10 ? `0${sec}` : sec;
+    const displayTime = min > 0 ? `${min}:${displaySeconds}` : `${displaySeconds}.${dec}`;
+
     document.getElementById('timer').textContent = displayTime;
-    
-    let compensationMs = 200; 
-    if (currentMs <= compensationMs && timerRunning && !buzzerTriggered) {
+
+    if (currentMs <= BUZZER_LEAD_MS && timerRunning && !buzzerTriggered) {
         buzzerTriggered = true;
         playBuzzer();
     }
@@ -515,6 +536,7 @@ function updateTimerDisplay(){
     if (currentMs <= 0 && timerRunning) {
         timerRunning = false;
         timeRemainingAtPause = 0;
+        cancelAnimationFrame(animationFrameId);
         document.getElementById('timer').textContent = "0.0";
     }
 }
@@ -522,17 +544,33 @@ function updateTimerDisplay(){
 function runTimerLoop() {
     if (!timerRunning || showRealTimeMode) return;
     updateTimerDisplay();
-    if (timeRemainingAtPause - (performance.now() - startTime) > 0) {
+    if (timerRunning) {
         animationFrameId = requestAnimationFrame(runTimerLoop);
     }
 }
 
 function syncInputsFromMilliSeconds() {
-    let totalSeconds = Math.ceil(timeRemainingAtPause / 100);
-    document.getElementById('minutes').value = Math.floor(totalSeconds / 600);
-    document.getElementById('seconds').value = Math.floor((totalSeconds % 600) / 10);
-    document.getElementById('decimals').value = Math.floor(totalSeconds % 10);
+    const totalTenths = Math.ceil(timeRemainingAtPause / 100);
+    document.getElementById('minutes').value = Math.floor(totalTenths / 600);
+    document.getElementById('seconds').value = Math.floor((totalTenths % 600) / 10);
+    document.getElementById('decimals').value = Math.floor(totalTenths % 10);
     document.getElementById('show-real-time').checked = showRealTimeMode;
+}
+
+function iniciarKeepAliveAudio() {
+    if (!audioCtx || keepAliveInterval) return;
+    keepAliveInterval = setInterval(() => {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = 120;
+        gain.gain.value = 0.00001;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        osc.start(now);
+        osc.stop(now + 0.05);
+    }, 4000);
 }
 
 function inicializarWebAudio() {
@@ -541,45 +579,59 @@ function inicializarWebAudio() {
     fetch('buzzer.mp3')
         .then(response => response.arrayBuffer())
         .then(data => audioCtx.decodeAudioData(data))
-        .then(buffer => { audioBuffer = buffer; })
-        .catch(err => console.log("Web Audio fallback activo:", err));
+        .then(buffer => {
+            audioBuffer = buffer;
+            iniciarKeepAliveAudio();
+        })
+        .catch(() => {});
 }
 
-function playBuzzer(){
+function dispararBufferAudio() {
+    const bufferSource = audioCtx.createBufferSource();
+    bufferSource.buffer = audioBuffer;
+    bufferSource.connect(audioCtx.destination);
+    bufferSource.start(0);
+}
+
+function playBuzzer() {
     if (audioCtx && audioBuffer) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const bufferSource = audioCtx.createBufferSource();
-        bufferSource.buffer = audioBuffer;
-        bufferSource.connect(audioCtx.destination);
-        bufferSource.start(0);
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().then(() => {
+                dispararBufferAudio();
+            }).catch(() => {});
+            return;
+        }
+        dispararBufferAudio();
     } else {
         fallbackBuzzer.volume = 1.0;
         fallbackBuzzer.loop = false;
         fallbackBuzzer.currentTime = 0;
-        fallbackBuzzer.play().catch(e => {});
+        fallbackBuzzer.play().catch(() => {});
     }
 }
 
 function desbloquearAudio() {
     inicializarWebAudio();
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().then(() => iniciarKeepAliveAudio()).catch(() => {});
+    }
     fallbackBuzzer.play().then(() => {
         fallbackBuzzer.pause();
         fallbackBuzzer.currentTime = 0;
-    }).catch(e => {});
+    }).catch(() => {});
     document.removeEventListener('touchstart', desbloquearAudio);
     document.removeEventListener('click', desbloquearAudio);
 }
 
-document.addEventListener('touchstart', desbloquearAudio);
+document.addEventListener('touchstart', desbloquearAudio, { passive: true });
 document.addEventListener('click', desbloquearAudio);
 
-function updateQuarter(){
+function updateQuarter() {
     let text = "";
-    if(quarter === 1) text = "1º Cuarto";
-    else if(quarter === 2) text = "2º Cuarto";
-    else if(quarter === 3) text = "3º Cuarto";
-    else if(quarter === 4) text = "4º Cuarto";
+    if (quarter === 1) text = "1º Cuarto";
+    else if (quarter === 2) text = "2º Cuarto";
+    else if (quarter === 3) text = "3º Cuarto";
+    else if (quarter === 4) text = "4º Cuarto";
     else text = "Prórroga";
     document.getElementById('quarter').textContent = text;
 }
@@ -588,63 +640,66 @@ const timerControlImg = document.getElementById('timer-control');
 timerControlImg.addEventListener('contextmenu', (e) => e.preventDefault());
 
 function toggleTimer() {
-    if (showRealTimeMode) return; 
-    if (timeRemainingAtPause <= 0) return;
-    
+    if (showRealTimeMode) return;
+    if (timeRemainingAtPause <= 0 && !timerRunning) return;
+
     timerRunning = !timerRunning;
-    if(timerRunning) {
+    if (timerRunning) {
         startTime = performance.now();
         buzzerTriggered = false;
         runTimerLoop();
     } else {
         cancelAnimationFrame(animationFrameId);
-        timeRemainingAtPause -= (performance.now() - startTime);
-        if (timeRemainingAtPause < 0) timeRemainingAtPause = 0;
+        timeRemainingAtPause = Math.max(0, timeRemainingAtPause - (performance.now() - startTime));
         updateTimerDisplay();
     }
 }
 
 timerControlImg.addEventListener('click', toggleTimer);
-timerControlImg.addEventListener('touchend', (e) => { e.preventDefault(); toggleTimer(); });
 
-document.getElementById('fullscreen-btn').addEventListener('click', ()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen());
+document.getElementById('fullscreen-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen().catch(() => {});
+    }
+});
+
 document.getElementById('play-buzzer-btn').addEventListener('click', playBuzzer);
 
-document.getElementById('local-plus').addEventListener('click', ()=>{localScore=(localScore+1)%200; updateScores();});
-document.getElementById('visitor-plus').addEventListener('click', ()=>{visitorScore=(visitorScore+1)%200; updateScores();});
-document.getElementById('local-minus').addEventListener('click', ()=>{localScore=localScore>0? localScore-1:199; updateScores();});
-document.getElementById('visitor-minus').addEventListener('click', ()=>{visitorScore=visitorScore>0? visitorScore-1:199; updateScores();});
+document.getElementById('local-plus').addEventListener('click', () => { localScore = (localScore + 1) % 200; updateScores(); });
+document.getElementById('visitor-plus').addEventListener('click', () => { visitorScore = (visitorScore + 1) % 200; updateScores(); });
+document.getElementById('local-minus').addEventListener('click', () => { localScore = localScore > 0 ? localScore - 1 : 199; updateScores(); });
+document.getElementById('visitor-minus').addEventListener('click', () => { visitorScore = visitorScore > 0 ? visitorScore - 1 : 199; updateScores(); });
 
-function bindTouchAndClick(element, action) {
-    element.addEventListener('click', action);
-    element.addEventListener('touchend', (e) => {
-        e.preventDefault();
-        action();
-    });
-}
+localFoulsElemento.addEventListener('click', () => { localFouls = localFouls < 5 ? localFouls + 1 : 0; updateFouls(); });
+visitorFoulsElemento.addEventListener('click', () => { visitorFouls = visitorFouls < 5 ? visitorFouls + 1 : 0; updateFouls(); });
 
-bindTouchAndClick(localFoulsElemento, () => { localFouls = localFouls < 5 ? localFouls + 1 : 0; updateFouls(); });
-bindTouchAndClick(visitorFoulsElemento, () => { visitorFouls = visitorFouls < 5 ? visitorFouls + 1 : 0; updateFouls(); });
+tiemposLocalElemento.addEventListener('click', () => manejarTiempos('local'));
+tiemposVisitanteElemento.addEventListener('click', () => manejarTiempos('visitante'));
 
-bindTouchAndClick(tiemposLocalElemento, () => manejarTiempos('local'));
-bindTouchAndClick(tiemposVisitanteElemento, () => manejarTiempos('visitante'));
-
-bindTouchAndClick(document.getElementById('quarter'), () => { quarter++; if(quarter > 5) quarter = 1; updateQuarter(); });
+document.getElementById('quarter').addEventListener('click', () => {
+    quarter++;
+    if (quarter > 5) quarter = 1;
+    updateQuarter();
+});
 
 const modal = document.querySelector('.settings-modal');
-function closeSettingsModal(){ modal.style.display = 'none'; }
-function openSettingsModal(){ syncInputsFromMilliSeconds(); modal.style.display = 'flex'; }
+function closeSettingsModal() { modal.style.display = 'none'; }
+function openSettingsModal() { syncInputsFromMilliSeconds(); modal.style.display = 'flex'; }
 
-bindTouchAndClick(document.querySelector('.settings-button'), openSettingsModal);
-bindTouchAndClick(document.querySelector('.close-btn'), closeSettingsModal);
+document.querySelector('.settings-button').addEventListener('click', openSettingsModal);
+document.querySelector('.close-btn').addEventListener('click', closeSettingsModal);
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeSettingsModal();
+});
 
-// Lógica de incremento y bucle cíclico para minutos, segundos y décimas
 function cambiarInput(idInput, delta, minVal, maxVal) {
-    let input = document.getElementById(idInput);
-    let val = parseInt(input.value) || 0;
+    const input = document.getElementById(idInput);
+    let val = parseInt(input.value, 10) || 0;
     val += delta;
-    if (val > maxVal) val = minVal; // Si pasa del máximo, vuelve al mínimo
-    if (val < minVal) val = maxVal; // Si baja del mínimo, salta al máximo (ej: de 0 a 59 o de 0 a 9)
+    if (val > maxVal) val = minVal;
+    if (val < minVal) val = maxVal;
     input.value = val;
 }
 
@@ -657,39 +712,58 @@ document.getElementById('sec-minus').addEventListener('click', () => cambiarInpu
 document.getElementById('dec-plus').addEventListener('click', () => cambiarInput('decimals', 1, 0, 9));
 document.getElementById('dec-minus').addEventListener('click', () => cambiarInput('decimals', -1, 0, 9));
 
-document.getElementById('save-settings').addEventListener('click', ()=>{
+document.getElementById('reset-match').addEventListener('click', () => {
+    localScore = 0;
+    visitorScore = 0;
+    localFouls = 0;
+    visitorFouls = 0;
+    tiemposLocal = 0;
+    tiemposVisitante = 0;
+    quarter = 1;
+    updateScores();
+    updateFouls();
+    actualizarTiempos();
+    updateQuarter();
+});
+
+document.getElementById('save-settings').addEventListener('click', () => {
     showRealTimeMode = document.getElementById('show-real-time').checked;
-    
+
     if (showRealTimeMode) {
-        if(timerRunning){ cancelAnimationFrame(animationFrameId); timerRunning=false; }
-        updateTimerDisplay(); 
-        if(!realTimeInterval) {
+        if (timerRunning) { cancelAnimationFrame(animationFrameId); timerRunning = false; }
+        updateTimerDisplay();
+        if (!realTimeInterval) {
             realTimeInterval = setInterval(updateTimerDisplay, 1000);
         }
     } else {
-        if(realTimeInterval) { clearInterval(realTimeInterval); realTimeInterval = null; }
-        
-        let m = parseInt(document.getElementById('minutes').value) || 0;
-        let s = parseInt(document.getElementById('seconds').value) || 0;
-        let d = parseInt(document.getElementById('decimals').value) || 0;
-        
-        if(timerRunning){ cancelAnimationFrame(animationFrameId); timerRunning=false; }
+        if (realTimeInterval) { clearInterval(realTimeInterval); realTimeInterval = null; }
+
+        const m = Math.max(0, Math.min(99, parseInt(document.getElementById('minutes').value, 10) || 0));
+        const s = Math.max(0, Math.min(59, parseInt(document.getElementById('seconds').value, 10) || 0));
+        const d = Math.max(0, Math.min(9, parseInt(document.getElementById('decimals').value, 10) || 0));
+
+        if (timerRunning) { cancelAnimationFrame(animationFrameId); timerRunning = false; }
         timeRemainingAtPause = ((m * 60) + s) * 1000 + (d * 100);
         buzzerTriggered = false;
     }
-    
+
     document.getElementById('local-team').querySelector('h2').textContent = document.getElementById('local-team-name').value;
     document.getElementById('visitor-team').querySelector('h2').textContent = document.getElementById('visitor-team-name').value;
-    
-    updateTimerDisplay(); closeSettingsModal();
+
+    updateTimerDisplay();
+    closeSettingsModal();
 });
 
-document.getElementById('set-1-minute').addEventListener('click', ()=>{ document.getElementById('minutes').value=1; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
-document.getElementById('set-5-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=5; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
-document.getElementById('set-10-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=10; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
-document.getElementById('set-20-minutes').addEventListener('click', ()=>{ document.getElementById('minutes').value=20; document.getElementById('seconds').value=0; document.getElementById('decimals').value=0; buzzerTriggered = false; });
+document.getElementById('set-1-minute').addEventListener('click', () => { document.getElementById('minutes').value = 1; document.getElementById('seconds').value = 0; document.getElementById('decimals').value = 0; });
+document.getElementById('set-5-minutes').addEventListener('click', () => { document.getElementById('minutes').value = 5; document.getElementById('seconds').value = 0; document.getElementById('decimals').value = 0; });
+document.getElementById('set-10-minutes').addEventListener('click', () => { document.getElementById('minutes').value = 10; document.getElementById('seconds').value = 0; document.getElementById('decimals').value = 0; });
+document.getElementById('set-20-minutes').addEventListener('click', () => { document.getElementById('minutes').value = 20; document.getElementById('seconds').value = 0; document.getElementById('decimals').value = 0; });
 
-updateScores(); updateFouls(); actualizarTiempos(); updateTimerDisplay(); updateQuarter();
+updateScores();
+updateFouls();
+actualizarTiempos();
+updateTimerDisplay();
+updateQuarter();
 </script>
 </body>
 </html>
